@@ -248,7 +248,9 @@ print(love_plot)
 Regression (Outcome 1): Herbivorous fisheries families biomass
 
 ```{r}
-reg_ecological <- 
+reg_ecological <- lm(biomass_ecological ~ treated_mpa, 
+                     data = match_data, 
+                     weights = weights)
 
 summ(reg_ecological, model.fit = FALSE)
 ```
@@ -257,7 +259,10 @@ Regression (Outcome 2): Key fisheries families biomass
 
 ```{r}
 
-reg_fisheries <- 
+reg_fisheries <- lm(biomass_fisheries ~ treated_mpa,
+                    data = match_data,
+                    weights = weights)
+
 
 summ(reg_fisheries, model.fit = FALSE)
 ```
@@ -266,7 +271,7 @@ View biomass differences by treatment group as simple weighted mean comparisons:
 
 ```{r}
 
-matched_data %>%
+match_data %>%
   group_by(treated_mpa) %>%
   summarize(
     n_obs = n(),
@@ -282,11 +287,11 @@ matched_data %>%
 
 **Q7.** Interpret one coefficient from the regressions above (choose ecological *or* fisheries). Write the interpretation of coefficient in plain language.
 
-*Response:* \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+*Response:* In the `reg_ecological` model, we would expect to, on average, about 80 kg/ha in herbivorous fish families in MPAs compared to non-MPAs. In the `reg_fisheries` model, we would expect to see, on average, about 108 kg/ha in fish biomass in MPAs compared to non-MPAs.
 
 **Q8.** What is the biggest remaining threat to causal interpretation of regression coefficients after matching?
 
-*Response:* \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+*Response:* Unobserved confounding (hidden bias from variables not included in the match model) could remain a threat to the causal interpretation of regression coefficients. Even after matching, causal interpretation would still rely on the assumption that all important confounding effects were measured and balanced effectively. In there are unmeasured influences (ex. historical fishing pressure and habitat quality) that affect both MPA placement and fish biomass, then the regression coefficients could still remain unbiased. As such, matching improves the balance on observed covariates but may not account for unobserved ones.
 
 ------------------------------------------------------------------------
 
